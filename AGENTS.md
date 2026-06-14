@@ -4,6 +4,8 @@
 
 ## Core Map
 
+- Cross-PC handoff: `docs/CONTEXT-HANDOFF.md`
+- Visual progress: `docs/PROJECT-STATUS.md`
 - Product plan: `PLAN.md`
 - Requirements: `docs/01-requirements.md`
 - Architecture: `docs/02-system-architecture.md`

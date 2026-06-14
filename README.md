@@ -5,6 +5,7 @@
 ## Progress
 
 현재 진행 상황은 [프로젝트 진행 대시보드](docs/PROJECT-STATUS.md)에서 확인한다.
+다른 PC나 새 대화에서 이어갈 때는 [작업 인수인계](docs/CONTEXT-HANDOFF.md)부터 읽는다.
 
 ## Project Map
 
