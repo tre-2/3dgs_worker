@@ -2,6 +2,10 @@
 
 라벨 기반 3D Gaussian Splatting 자동 생성/뷰어 플랫폼.
 
+## Progress
+
+현재 진행 상황은 [프로젝트 진행 대시보드](docs/PROJECT-STATUS.md)에서 확인한다.
+
 ## Project Map
 
 - `PLAN.md`: 최상위 기획 초안
