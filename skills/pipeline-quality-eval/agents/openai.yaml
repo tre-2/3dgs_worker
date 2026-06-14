@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pipeline Quality Eval"
+  short_description: "Evaluate video pipeline quality."
+  default_prompt: "Use pipeline-quality-eval to assess frames, blur, low light, COLMAP, SAM2, DINOv2, dynamic masking, labels, and safe failures."

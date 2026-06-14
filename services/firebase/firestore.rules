@@ -1,0 +1,62 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function memberDoc(projectId) {
+      return /databases/$(database)/documents/projects/$(projectId)/members/$(request.auth.uid);
+    }
+
+    function isMember(projectId) {
+      return signedIn() && exists(memberDoc(projectId));
+    }
+
+    function role(projectId) {
+      return get(memberDoc(projectId)).data.role;
+    }
+
+    function canEdit(projectId) {
+      return isMember(projectId) && role(projectId) in ['owner', 'editor'];
+    }
+
+    match /users/{userId} {
+      allow read, write: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /projects/{projectId} {
+      allow create: if false;
+      allow read: if isMember(projectId);
+      allow update, delete: if false;
+
+      match /members/{userId} {
+        allow read: if isMember(projectId);
+        allow create, update, delete: if false;
+      }
+
+      match /jobs/{jobId} {
+        allow read, create, update, delete: if false;
+      }
+
+      match /assets/{assetId} {
+        allow read: if isMember(projectId);
+        allow write: if false;
+      }
+
+      match /labels/{labelId} {
+        allow read: if isMember(projectId);
+        allow create, update: if canEdit(projectId)
+          && request.resource.data.keys().hasOnly([
+            'labelId', 'name', 'color', 'description', 'updatedAt', 'updatedBy'
+          ])
+          && request.resource.data.labelId == labelId
+          && request.resource.data.name is string
+          && request.resource.data.color is string
+          && request.resource.data.updatedBy == request.auth.uid;
+        allow delete: if isMember(projectId) && role(projectId) == 'owner';
+      }
+    }
+  }
+}

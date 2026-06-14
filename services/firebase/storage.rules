@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function memberPath(projectId) {
+      return /databases/(default)/documents/projects/$(projectId)/members/$(request.auth.uid);
+    }
+
+    function isMember(projectId) {
+      return signedIn() && firestore.exists(memberPath(projectId));
+    }
+
+    function role(projectId) {
+      return firestore.get(memberPath(projectId)).data.role;
+    }
+
+    function canEdit(projectId) {
+      return isMember(projectId) && role(projectId) in ['owner', 'editor'];
+    }
+
+    match /projects/{projectId}/uploads/{uploadId}/{fileName} {
+      allow read: if canEdit(projectId);
+      allow write: if canEdit(projectId)
+        && request.resource.size < 5368709120
+        && request.resource.contentType.matches('video/.*');
+    }
+
+    match /projects/{projectId}/splats/{jobId}/viewer/{lod}/{fileName} {
+      allow read, write: if false;
+    }
+
+    match /projects/{projectId}/metadata/{jobId}/{fileName} {
+      allow read, write: if false;
+    }
+
+    match /projects/{projectId}/{generatedPath=**} {
+      allow read, write: if false;
+    }
+  }
+}

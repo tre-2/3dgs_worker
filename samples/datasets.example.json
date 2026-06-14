@@ -1,0 +1,16 @@
+{
+  "datasets": [
+    {
+      "name": "clean_static_short",
+      "source": "samples/input/clean_static_short.mp4",
+      "expectedOutcome": "full_success_required",
+      "notes": "Short normal video with stable motion and good lighting."
+    },
+    {
+      "name": "dynamic_objects",
+      "source": "samples/input/dynamic_objects.mp4",
+      "expectedOutcome": "degraded_success_acceptable",
+      "notes": "Moving objects should be reduced in the 3DGS result."
+    }
+  ]
+}

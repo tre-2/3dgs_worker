@@ -1,0 +1,4 @@
+interface:
+  display_name: "GPU Worker Smoke Test"
+  short_description: "Validate rented GPU worker readiness."
+  default_prompt: "Use gpu-worker-smoke-test to verify cloud GPU, Docker, CUDA, PyTorch, SAM2, DINOv2, gsplat, COLMAP, ffmpeg, queue, and storage access."

@@ -1,0 +1,11 @@
+# Version lock after the first RunPod smoke test.
+numpy==2.1.3
+opencv-python-headless==4.11.0.86
+pillow==11.1.0
+scikit-learn==1.6.1
+scipy==1.15.2
+tqdm==4.67.1
+gsplat==1.5.3
+
+# PyTorch is installed separately from the CUDA-specific index in Dockerfile.
+# SAM2 and DINOv2 are installed from immutable commit refs supplied as build args.

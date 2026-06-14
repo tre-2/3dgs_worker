@@ -1,0 +1,28 @@
+{
+  "name": "3dgs-sam-vr",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Labeled 3D Gaussian Splatting pipeline and viewer platform.",
+  "workspaces": [
+    "apps/*",
+    "services/firebase",
+    "packages/*"
+  ],
+  "overrides": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "scripts": {
+    "docs:check": "node scripts/check-docs.mjs",
+    "contracts:check": "node scripts/check-contracts.mjs",
+    "security:check": "node scripts/check-security.mjs",
+    "build": "npm --workspace @3dgs-sam-vr/shared run build && npm --workspace @3dgs-sam-vr/viewer run build && npm --workspace @3dgs-sam-vr/firebase run build && npm --workspace @3dgs-sam-vr/web run build",
+    "typecheck": "npm --workspace @3dgs-sam-vr/shared run typecheck && npm --workspace @3dgs-sam-vr/viewer run typecheck && npm --workspace @3dgs-sam-vr/firebase run typecheck && npm --workspace @3dgs-sam-vr/web run typecheck && npm --workspace @3dgs-sam-vr/mobile run typecheck",
+    "web:dev": "npm --workspace apps/web run dev",
+    "firebase:emulators": "npm --workspace services/firebase run emulators",
+    "worker:smoke": "python services/worker/src/smoke_test.py"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

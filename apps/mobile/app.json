@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "3DGS SAM VR",
+    "slug": "3dgs-sam-vr",
+    "scheme": "gsamvr",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait"
+  }
+}

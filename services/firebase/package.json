@@ -1,0 +1,22 @@
+{
+  "name": "@3dgs-sam-vr/firebase",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prebuild": "npm --workspace @3dgs-sam-vr/shared run build",
+    "build": "tsc -p tsconfig.json",
+    "pretypecheck": "npm --workspace @3dgs-sam-vr/shared run build",
+    "typecheck": "tsc --noEmit",
+    "emulators": "firebase emulators:start --only auth,firestore,storage,functions"
+  },
+  "dependencies": {
+    "@3dgs-sam-vr/shared": "0.1.0",
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.0.0"
+  }
+}

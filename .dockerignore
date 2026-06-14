@@ -1,0 +1,14 @@
+.git
+.github
+.tools
+.next
+node_modules
+**/node_modules
+**/__pycache__
+**/*.pyc
+.env
+.env.*
+!.env.example
+artifacts
+outputs
+samples/generated

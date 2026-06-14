@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Viewer Performance"
+  short_description: "Check mobile 3DGS viewer FPS."
+  default_prompt: "Use mobile-viewer-performance to enforce low LOD loading, 30fps target, WebGPU/WebGL fallback, WebView, cache, signed URL refresh, and touch UX."

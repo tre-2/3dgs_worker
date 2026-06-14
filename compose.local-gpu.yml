@@ -1,0 +1,23 @@
+services:
+  gpu-smoke:
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
+    image: tre2/3dgs-sam-vr-worker:local
+    gpus: all
+    working_dir: /app
+    environment:
+      WORKER_PROVIDER: local
+      WORKER_ENABLED: "false"
+      SMOKE_PROFILE: ${SMOKE_PROFILE:-runtime}
+      SAM2_CHECKPOINT: /workspace/models/sam2/sam2.1_hiera_base_plus.pt
+      SAM2_MODEL_CONFIG: configs/sam2.1/sam2.1_hiera_b+.yaml
+      DINOV2_CHECKPOINT: /workspace/models/dinov2/dinov2_vitb14_pretrain.pth
+      COLMAP_SAMPLE_DIR: /workspace/samples/colmap-images
+      SMOKE_REPORT_PATH: /workspace/reports/local-smoke-report.json
+      RUNPOD_GPU_MODEL: local
+    volumes:
+      - type: bind
+        source: ${LOCAL_GPU_DATA_DIR:-./.local-gpu-data}
+        target: /workspace
+    command: ["python3.10", "-m", "src.smoke_test"]

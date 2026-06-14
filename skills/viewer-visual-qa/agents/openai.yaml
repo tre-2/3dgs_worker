@@ -1,0 +1,4 @@
+interface:
+  display_name: "Viewer Visual QA"
+  short_description: "Validate 3DGS viewer visuals."
+  default_prompt: "Use viewer-visual-qa to verify splat loading, overlays, picking, LOD, screenshots, canvas nonblank checks, responsive layout, and mobile viewer targets."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Firebase Security Review"
+  short_description: "Review Firebase and worker security."
+  default_prompt: "Use firebase-security-review to inspect Auth, rules, App Check, Functions, signed URLs, IAM, Secret Manager, logs, and GPU worker isolation."

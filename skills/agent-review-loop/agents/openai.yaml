@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Review Loop"
+  short_description: "Run the implementation review loop."
+  default_prompt: "Use agent-review-loop to plan review gates, self-review, request specialist reviews, fix blockers, and verify completion."
